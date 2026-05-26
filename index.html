@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan SD INPRES BUMI SAGU</title>
+    <style>
+        :root {
+            --primary: #0f172a;    /* Biru Tua */
+            --secondary: #eab308;  /* Kuning */
+            --accent: #22c55e;     /* Hijau */
+            --light-blue: #06b6d4; /* Biru Muda */
+            --bg-soft: #f0fdfa;    /* Background Soft/Cerah */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-soft), #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            color: var(--primary);
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 420px;
+            height: 92vh;
+            max-height: 680px;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15),
+                        inset 0 1px 2px rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            text-align: center;
+        }
+
+        /* HEADER & KOP */
+        header {
+            margin-bottom: 5px;
+        }
+
+        .kop-main {
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, var(--primary), var(--light-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .kop-school {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-top: -2px;
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .kop-year {
+            font-size: 0.9.5rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-top: -2px;
+        }
+
+        /* CARD PANEL 3D */
+        .panel-3d {
+            background: linear-gradient(145deg, #ffffff, #f1f5f9);
+            border-radius: 16px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 5px 5px 15px #cbd5e1, -5px -5px 15px #ffffff;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* VIEW: COUNTDOWN */
+        .countdown-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .timer-box {
+            display: flex;
+            gap: 8px;
+        }
+
+        .time-segment {
+            background: linear-gradient(135deg, var(--primary), #1e293b);
+            color: #fff;
+            padding: 10px;
+            border-radius: 12px;
+            min-width: 65px;
+            box-shadow: 0 6px 0 var(--light-blue), 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .time-num {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .time-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* VIEW: SEARCH */
+        .search-info {
+            font-size: 0.9rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: inset 2px 2px 5px #e2e8f0;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--light-blue);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+        }
+
+        .btn-3d {
+            width: 90%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--accent), #16a34a);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #15803d, 0 8px 15px rgba(0,0,0,0.15);
+            transition: all 0.1s ease;
+        }
+
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #15803d, 0 3px 5px rgba(0,0,0,0.15);
+        }
+
+        /* VIEW: RESULT */
+        .result-card {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .student-table td {
+            padding: 6px 4px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .student-table td:first-child {
+            font-weight: bold;
+            color: #64748b;
+            width: 40%;
+        }
+
+        .status-box {
+            text-align: center;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            margin-top: 5px;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        .status-lulus {
+            background: linear-gradient(135deg, var(--accent), #16a34a);
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #64748b, #475569);
+            box-shadow: 0 4px 0 #334155;
+            margin-top: 5px;
+        }
+
+        /* FOOTER */
+        footer {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.03); }
+        }
+
+        /* Responsivitas Layar HP Sangat Pendek */
+        @media (max-height: 600px) {
+            .container { height: 96vh; padding: 12px; }
+            .kop-school { font-size: 1.3rem; }
+            .panel-3d { padding: 10px; gap: 8px; }
+            .time-segment { min-width: 55px; padding: 6px; }
+            .time-num { font-size: 1.1rem; }
+            input[type="text"], .btn-3d { padding: 8px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="kop-main">Pengumuman Kelulusan</div>
+            <div class="kop-school">SD INPRES BUMI SAGU</div>
+            <div class="kop-year">Tahun Pelajaran 2025/2026</div>
+        </header>
+
+        <div class="panel-3d">
+            
+            <div id="view-countdown" style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                <div class="countdown-title">Aplikasi Akan Terbuka Dalam:</div>
+                <div class="timer-box">
+                    <div class="time-segment"><div class="time-num" id="days">00</div><div class="time-label">Hari</div></div>
+                    <div class="time-segment"><div class="time-num" id="hours">00</div><div class="time-label">Jam</div></div>
+                    <div class="time-segment"><div class="time-num" id="mins">00</div><div class="time-label">Menit</div></div>
+                    <div class="time-segment"><div class="time-num" id="secs">00</div><div class="time-label">Detik</div></div>
+                </div>
+            </div>
+
+            <div id="view-search" style="display: none; width: 100%; flex-direction: column; align-items: center; gap: 15px;">
+                <p class="search-info">Silakan masukkan NISN Anda untuk melihat status kelulusan.</p>
+                <input type="text" id="nisn-input" placeholder="Masukkan 10 Digit NISN" maxlength="10">
+                <button class="btn-3d" onclick="periksaKelulusan()">LIHAT HASIL</button>
+            </div>
+
+            <div id="view-result" class="result-card">
+                <table class="student-table">
+                    <tr><td>NISN</td><td id="res-nisn">: -</td></tr>
+                    <tr><td>Nama Siswa</td><td id="res-nama">: -</td></tr>
+                    <tr><td>Tempat, TTL</td><td id="res-ttl">: -</td></tr>
+                    <tr><td>Jenis Kelamin</td><td id="res-jk">: -</td></tr>
+                </table>
+                <div class="status-box status-lulus">LULUS</div>
+                <button class="btn-3d btn-back" onclick="kembaliCari()">KEMBALI</button>
+            </div>
+
+        </div>
+
+        <footer>
+            &copy; 2026 SD INPRES BUMI SAGU. All Rights Reserved.
+        </footer>
+    </div>
+
+    <script>
+        // Database Internal Siswa Sesuai Gambar
+        const dataSiswa = {
+            "3149800545": { nama: "Adzkia Sakinah", ttl: "Palu, 26 Juli 2014", jk: "Perempuan" },
+            "0149044691": { nama: "Aidilakbar", ttl: "Palu, 25 Maret 2014", jk: "Laki-laki" },
+            "0149972656": { nama: "Aira Nahza Aqifa", ttl: "Palu, 18 April 2014", jk: "Perempuan" },
+            "3132575652": { nama: "Anasthasya Pratiwi Moses", ttl: "Tentena, 26 Juni 2013", jk: "Perempuan" },
+            "0136464419": { nama: "Archiles Umar Ibnu Sarman", ttl: "Palu, 10 Oktober 2013", jk: "Laki-laki" },
+            "0148202651": { nama: "Awalya Ramanda", ttl: "Palu, 29 Juni 2014", jk: "Perempuan" },
+            "0138971038": { nama: "Azka Zikri Ramadhan", ttl: "Tolitoli, 23 Juli 2013", jk: "Laki-laki" },
+            "0139513408": { nama: "Azzahra Fitrilia", ttl: "Palu, 18 Mei 2013", jk: "Perempuan" },
+            "0146006028": { nama: "Cetta Ardhani", ttl: "Palu, 23 Maret 2014", jk: "Perempuan" },
+            "3137290663": { nama: "Delvira Rahmi", ttl: "Palu, 20 Desember 2013", jk: "Perempuan" },
+            "0132929477": { nama: "Dian Ayu", ttl: "Palu, 28 Maret 2013", jk: "Perempuan" },
+            "3145827695": { nama: "Elsirazy Nur Hidayatulloh", ttl: "Palu, 06 Maret 2014", jk: "Laki-laki" },
+            "0132727780": { nama: "Kirana Aurora Miqhailah", ttl: "Palu, 27 Desember 2013", jk: "Perempuan" },
+            "0143722735": { nama: "Kyara Nafeeza", ttl: "Palu, 12 Juni 2014", jk: "Perempuan" },
+            "3142631182": { nama: "Mikail Al Bukhori", ttl: "Palu, 11 Maret 2014", jk: "Laki-laki" },
+            "0146550209": { nama: "Mikaylajinan Inayah H. Usman", ttl: "Ampana, 01 Maret 2014", jk: "Perempuan" },
+            "0138286756": { nama: "Moh. Zaahid", ttl: "Palu, 30 Juni 2013", jk: "Laki-laki" },
+            "0149376988": { nama: "Mohammad Ario Damar", ttl: "Morowali, 01 Februari 2014", jk: "Laki-laki" },
+            "3132383799": { nama: "Muh. Husni Mubarak", ttl: "Palu, 31 Agustus 2013", jk: "Laki-laki" },
+            "0134743997": { nama: "Muh. Zihan Zarell", ttl: "Palu, 02 Mei 2013", jk: "Laki-laki" },
+            "0135042010": { nama: "Muhammad Alifatul Rasya", ttl: "Pinrang, 04 Juni 2013", jk: "Laki-laki" },
+            "0148116398": { nama: "Muhammad Firmansyah", ttl: "Pinrang, 15 Februari 2014", jk: "Laki-laki" },
+            "3131973575": { nama: "Muhammad Yusuf Ramadhan", ttl: "Palu, 19 Juli 2013", jk: "Laki-laki" },
+            "0143245873": { nama: "Nafisah Ramadhani Mokodompit", ttl: "Palu, 14 Juli 2014", jk: "Perempuan" },
+            "3146432035": { nama: "Nafisya Aulia Rahman", ttl: "Palu, 08 Juni 2014", jk: "Perempuan" },
+            "3133729509": { nama: "Najwa Amelia", ttl: "Palu, 24 November 2013", jk: "Perempuan" },
+            "0144778662": { nama: "Nazwa Mazida Putri", ttl: "Palu, 07 Mei 2014", jk: "Perempuan" },
+            "0146845280": { nama: "Nisful Laila Maulinda", ttl: "Palu, 14 Januari 2014", jk: "Perempuan" },
+            "0144166420": { nama: "Nur Zahra Rifai", ttl: "Palu, 12 Maret 2014", jk: "Perempuan" },
+            "0139497258": { nama: "Qaila Azzahra", ttl: "Denpasar, 03 Agustus 2013", jk: "Perempuan" }
+        };
+
+        // Atur Target Waktu Pengumuman: 2 Juni 2026 pukul 17:00 WITA (UTC+8)
+        // Karena JavaScript default membaca waktu lokal user, kita konversi target ke format ISO penunjuk zona WITA (+08:00)
+        const targetDate = new Date("2026-06-02T17:00:00+08:00").getTime();
+
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("view-countdown").style.display = "none";
+                document.getElementById("view-search").style.display = "flex";
+            } else {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = String(days).padStart(2, '0');
+                document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+                document.getElementById("mins").innerText = String(minutes).padStart(2, '0');
+                document.getElementById("secs").innerText = String(seconds).padStart(2, '0');
+            }
+        }, 1000);
+
+        function periksaKelulusan() {
+            const inputVal = document.getElementById("nisn-input").value.trim();
+            
+            if (dataSiswa[inputVal]) {
+                const siswa = dataSiswa[inputVal];
+                document.getElementById("res-nisn").innerText = `: ${inputVal}`;
+                document.getElementById("res-nama").innerText = `: ${siswa.nama}`;
+                document.getElementById("res-ttl").innerText = `: ${siswa.ttl}`;
+                document.getElementById("res-jk").innerText = `: ${siswa.jk}`;
+                
+                document.getElementById("view-search").style.display = "none";
+                document.getElementById("view-result").style.display = "flex";
+            } else {
+                alert("NISN tidak ditemukan! Mohon periksa kembali nomor NISN yang dimasukkan.");
+            }
+        }
+
+        function kembaliCari() {
+            document.getElementById("nisn-input").value = "";
+            document.getElementById("view-result").style.display = "none";
+            document.getElementById("view-search").style.display = "flex";
+        }
+    </script>
+</body>
+</html>
